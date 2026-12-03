@@ -9,6 +9,10 @@ manifest:
 
     - name: halfdane
       url-base: https://github.com/halfdane/
+    - name: m165437                             #nice-view
+      url-base: https://github.com/M165437
+    - name: geeksville                          #atoteq-trackpad
+      url-base: https://github.com/geeksville
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -19,5 +23,11 @@ manifest:
     - name: zmk-input-processors
       remote: halfdane
       revision: main
+    - name: nice-view-gem                       #nice-view
+      remote: m165437
+      revision: main
+    - name: zmk_driver_azoteq                   #atoteq-trackpad
+      remote: geeksville
+      revision: toucan2
   self:
     path: config
