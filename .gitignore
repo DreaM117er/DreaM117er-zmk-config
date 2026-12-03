@@ -10,6 +10,9 @@
 /zmk-input-gestures/
 /zmk-input-processors/
 /cirque-input-module/
+/zmk_driver_azoteq/
+/nice-view-gem/
+
 
 # 忽視本地編譯產生的垃圾與韌體檔
 /build/
