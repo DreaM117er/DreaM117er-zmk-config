@@ -3,7 +3,8 @@
 .west/
 
 # 忽視 west 下載的所有相依套件
-/zephyr/
+/zephyr/*
+!/zephyr/module.yml
 /zmk/
 /modules/
 /optional/
