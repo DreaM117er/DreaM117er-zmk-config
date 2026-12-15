@@ -21,6 +21,8 @@
 include:
   - board: nice_nano//zmk
     shield: light03 nice_view_gem
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y
     artifact-name: light03_unfinished
   - board: nice_nano//zmk
     shield: outsider
