@@ -1,0 +1,31 @@
+#include <dt-bindings/zmk/matrix_transform.h>
+
+/ {
+    chosen {
+        zmk,kscan = &kscan0;
+    };
+
+    kscan0: kscan_0 {
+        compatible = "zmk,kscan-gpio-matrix";
+        diode-direction = "col2row";
+        wakeup-source;
+
+        col-gpios
+            = <&pro_micro 19 GPIO_ACTIVE_HIGH>  /* col0: Pin 19 (27/PF6, P0.02) */
+            , <&pro_micro 18 GPIO_ACTIVE_HIGH>  /* col1: Pin 18 (26/PF7, P1.15) */
+            , <&pro_micro 15 GPIO_ACTIVE_HIGH>  /* col2: Pin 17 (22/PB1, P1.13) */
+            , <&pro_micro 14 GPIO_ACTIVE_HIGH>  /* col3: Pin 16 (20/PB3, P1.11) */
+            , <&pro_micro 16 GPIO_ACTIVE_HIGH>  /* col4: Pin 15 (23/PB2, P0.10) */
+            , <&pro_micro 10 GPIO_ACTIVE_HIGH>  /* col5: Pin 14 (21/PB6, P0.09) */
+            , <&pro_micro 20 GPIO_ACTIVE_HIGH>  /* col6: Pin 20 (28/PF5, P0.29, K25) */
+            ;
+
+        row-gpios
+            = <&pro_micro 9 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* row0: Pin 13 (9/PB5, P1.06) */
+            , <&pro_micro 8 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* row1: Pin 12 (8/PB4, P1.04) */
+            , <&pro_micro 7 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* row2: Pin 11 (7/PE6, P0.11) */
+            , <&pro_micro 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* row3: Pin 10 (6/PD7, P1.00) */
+            , <&pro_micro 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* row4: Pin 9  (5/PC6, P0.24) */
+            ;
+    };
+};

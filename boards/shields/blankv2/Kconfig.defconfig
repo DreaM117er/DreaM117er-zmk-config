@@ -1,0 +1,13 @@
+if SHIELD_BLANKV2_LEFT_SOLO
+
+config ZMK_KEYBOARD_NAME
+    default "Blank-v2 L"
+
+endif
+
+if SHIELD_BLANKV2_RIGHT_SOLO
+
+config ZMK_KEYBOARD_NAME
+    default "Blank-v2 R"
+
+endif

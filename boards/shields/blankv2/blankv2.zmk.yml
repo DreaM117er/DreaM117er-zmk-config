@@ -1,0 +1,11 @@
+file_format: "1"
+id: blankv2
+name: Blank v2
+type: shield
+requires:
+  - pro_micro
+features:
+  - keys
+siblings:
+  - blankv2_left_solo
+  - blankv2_right_solo
