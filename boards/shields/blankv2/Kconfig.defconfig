@@ -11,3 +11,21 @@ config ZMK_KEYBOARD_NAME
     default "Blank-v2 R"
 
 endif
+
+if SHIELD_BLANKV2_RIGHT
+
+# Name must be less than 16 characters long!
+config ZMK_KEYBOARD_NAME
+    default "Blank-v2"
+
+config ZMK_SPLIT_ROLE_CENTRAL
+    default y
+
+endif
+
+if SHIELD_BLANKV2_LEFT || SHIELD_BLANKV2_RIGHT
+
+config ZMK_SPLIT
+    default y
+
+endif
