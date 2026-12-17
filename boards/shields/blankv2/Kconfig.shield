@@ -8,9 +8,14 @@ config SHIELD_BLANKV2_RIGHT_SOLO
 config SHIELD_BLANKV2
     def_bool (SHIELD_BLANKV2_LEFT_SOLO || SHIELD_BLANKV2_RIGHT_SOLO)
 
-# No whitespace after the comma or in your keyboard name!
 config SHIELD_BLANKV2_LEFT_TP
     def_bool $(shields_list_contains,blankv2_left_tp)
 
 config SHIELD_BLANKV2_RIGHT_TP
     def_bool $(shields_list_contains,blankv2_right_tp)
+
+config SHIELD_BLANKV2_LEFT_CT
+    def_bool $(shields_list_contains,blankv2_left_ct)
+
+config SHIELD_BLANKV2_RIGHT_CT
+    def_bool $(shields_list_contains,blankv2_right_ct)
