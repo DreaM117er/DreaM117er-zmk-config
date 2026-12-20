@@ -2,7 +2,5 @@
 
 &tps43 {
     switch-xy;
-    invert-x;
-    invert-y;
     invert-scroll-y;
 };

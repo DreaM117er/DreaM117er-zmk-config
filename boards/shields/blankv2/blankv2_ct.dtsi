@@ -29,12 +29,11 @@
     tm04: tm04@2a {
         compatible = "cirque,pinnacle";
         reg = <0x2a>;
-        /* Zephyr 官方 binding 文件註記直連 Pinnacle HW_DR 時 MCU 端應設為 active low；上機實測若無反應可再比對 GPIO_ACTIVE_HIGH */
-        data-ready-gpios = <&gpio0 22 GPIO_ACTIVE_LOW>;
+        data-ready-gpios = <&gpio0 22 GPIO_ACTIVE_HIGH>; // HIGH 目前能正常運作，LOW 還需要測試
         status = "okay";
 
         data-mode = "relative";
-        sensitivity = "4x";   /* 合法值 "1x"~"4x"，預設 "4x"（"1x" 最靈敏） */
+        sensitivity = "1x";   /* 合法值 "1x"~"4x"，預設 "4x"（"1x" 最靈敏） */
         primary-tap-enable;   /* relative 模式下啟用主鍵輕觸點擊 */
         sleep-mode-enable;    /* 無觸碰 5 秒後進入低功耗休眠 */
     };

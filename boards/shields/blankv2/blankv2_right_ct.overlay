@@ -1,8 +1,6 @@
 #include "blankv2_ct.dtsi"
 
 &tm04 {
-    /* 依實際安裝角度於上機後解除註解校正 */
-    // swap-xy;   /* relative 模式交換 X/Y 軸（相當於旋轉 90 度） */
-    // invert-x;  /* relative / absolute 模式反轉 X 軸 */
-    // invert-y;  /* relative / absolute 模式反轉 Y 軸 */
+    swap-xy;
+    invert-x;
 };
