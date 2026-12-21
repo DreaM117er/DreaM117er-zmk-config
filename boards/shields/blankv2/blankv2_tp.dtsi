@@ -54,6 +54,19 @@
     };
 };
 
+/* 掛載 TPS43 時僅停用該側旋鈕以釋放 P0.17 / P0.20，保留 &sensors 總開關供對側旋鈕使用 */
+&ec11 {
+    status = "disabled";
+};
+
+&left_encoder {
+    status = "disabled";
+};
+
+&right_encoder {
+    status = "disabled";
+};
+
 / {
     tps43_listener: tps43_listener {
         compatible = "zmk,input-listener";

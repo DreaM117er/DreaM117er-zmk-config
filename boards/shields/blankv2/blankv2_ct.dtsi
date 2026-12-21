@@ -39,6 +39,15 @@
     };
 };
 
+/* 掛載 TM040040 時釋放 P0.17 / P0.20 給 I2C，停用預設旋鈕避免訊號干擾 */
+&ec11 {
+    status = "disabled";
+};
+
+&sensors {
+    status = "disabled";
+};
+
 / {
     tm04_listener: tm04_listener {
         compatible = "zmk,input-listener";

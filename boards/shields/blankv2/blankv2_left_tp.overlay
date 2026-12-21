@@ -4,3 +4,16 @@
     switch-xy;
     invert-scroll-y;
 };
+
+#ifdef BLANKV2_IS_SPLIT
+/* 分離式左手（Peripheral）：關閉本地 listener，改由 input-split 跨藍牙轉發至右手 Central */
+&tps43_listener {
+    status = "disabled";
+};
+
+&left_tps43_split {
+    status = "okay";
+    device = <&tps43>;
+    input-processors = <&zip_scroll_scaler 1 20>;
+};
+#endif

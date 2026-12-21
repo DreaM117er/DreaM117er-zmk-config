@@ -1,5 +1,9 @@
 #include "blankv2_split.dtsi"
 
+&left_encoder {
+    status = "okay";
+};
+
 /* nRF52840 (nice_nano//zmk) 專屬：Zephyr 4.1 釋放 P0.09/P0.10 NFC 腳位 */
 &uicr {
     nfct-pins-as-gpios;

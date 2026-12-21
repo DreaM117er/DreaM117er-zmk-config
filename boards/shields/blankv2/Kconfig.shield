@@ -1,4 +1,10 @@
 # No whitespace after the comma or in your keyboard name!
+config SHIELD_BLANKV2_LEFT
+    def_bool $(shields_list_contains,blankv2_left)
+
+config SHIELD_BLANKV2_RIGHT
+    def_bool $(shields_list_contains,blankv2_right)
+
 config SHIELD_BLANKV2_LEFT_SOLO
     def_bool $(shields_list_contains,blankv2_left_solo)
 
