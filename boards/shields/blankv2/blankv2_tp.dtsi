@@ -50,7 +50,6 @@
         scroll-initial-distance = <5>;
         two-finger-tap;
         single-tap;
-        press-and-hold;
     };
 };
 
