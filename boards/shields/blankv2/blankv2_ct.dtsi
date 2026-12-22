@@ -39,12 +39,16 @@
     };
 };
 
-/* 掛載 TM040040 時釋放 P0.17 / P0.20 給 I2C，停用預設旋鈕避免訊號干擾 */
+/* 掛載 TM040040 時僅停用該側旋鈕以釋放 P0.17 / P0.20，保留 &sensors 總開關供對側旋鈕使用 */
 &ec11 {
     status = "disabled";
 };
 
-&sensors {
+&left_encoder {
+    status = "disabled";
+};
+
+&right_encoder {
     status = "disabled";
 };
 

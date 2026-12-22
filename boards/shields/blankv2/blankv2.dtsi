@@ -72,11 +72,23 @@
             reg = <0>;
             status = "disabled";
         };
+
+        left_tm04_split: left_tm04_split@1 {
+            compatible = "zmk,input-split";
+            reg = <1>;
+            status = "disabled";
+        };
     };
 
     left_tps43_listener: left_tps43_listener {
         compatible = "zmk,input-listener";
         status = "disabled";
         device = <&left_tps43_split>;
+    };
+
+    left_tm04_listener: left_tm04_listener {
+        compatible = "zmk,input-listener";
+        status = "disabled";
+        device = <&left_tm04_split>;
     };
 };

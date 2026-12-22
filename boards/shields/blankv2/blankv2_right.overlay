@@ -8,12 +8,20 @@
     status = "okay";
 };
 
-/* 主控端常駐開啟左手觸控板跨邊接收通道（左手未裝觸控板時保持靜默閒置） */
+/* 主控端常駐開啟左手觸控板跨邊接收通道（左手未裝對應觸控板時保持靜默閒置） */
 &left_tps43_split {
     status = "okay";
 };
 
 &left_tps43_listener {
+    status = "okay";
+};
+
+&left_tm04_split {
+    status = "okay";
+};
+
+&left_tm04_listener {
     status = "okay";
 };
 

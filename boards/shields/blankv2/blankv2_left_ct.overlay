@@ -4,3 +4,15 @@
     swap-xy;
     invert-x;
 };
+
+#ifdef BLANKV2_IS_SPLIT
+/* 分離式左手（Peripheral）：關閉本地 listener，改由 input-split 跨藍牙轉發至右手 Central */
+&tm04_listener {
+    status = "disabled";
+};
+
+&left_tm04_split {
+    status = "okay";
+    device = <&tm04>;
+};
+#endif
