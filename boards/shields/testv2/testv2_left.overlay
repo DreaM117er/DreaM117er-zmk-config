@@ -1,0 +1,27 @@
+#include "testv2_split.dtsi"
+
+&left_encoder {
+    status = "okay";
+};
+
+/* nRF52840 (nice_nano//zmk) 專屬：Zephyr 4.1 釋放 P0.09/P0.10 NFC 腳位 */
+&uicr {
+    nfct-pins-as-gpios;
+};
+
+#include "testv2_ct.dtsi"
+
+&tm04 {
+    swap-xy;
+    invert-x;
+};
+
+/* 分離式左手（Peripheral）：關閉本地 listener，改由 input-split 跨藍牙轉發至右手 Central */
+&tm04_listener {
+    status = "disabled";
+};
+
+&left_tm04_split {
+    status = "okay";
+    device = <&tm04>;
+};

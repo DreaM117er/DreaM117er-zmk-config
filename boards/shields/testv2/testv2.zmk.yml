@@ -1,0 +1,11 @@
+file_format: "1"
+id: testv2
+name: Test v2
+type: shield
+requires:
+  - pro_micro
+features:
+  - keys
+siblings:
+  - testv2_left
+  - testv2_right

@@ -1,0 +1,60 @@
+&pinctrl {
+    testv2_ct_i2c0_default: testv2_ct_i2c0_default {
+        group1 {
+            psels = <NRF_PSEL(TWIM_SDA, 0, 17)>,  /* I2C_SDA: Pin 6 (P0.17) */
+                    <NRF_PSEL(TWIM_SCL, 0, 20)>;  /* I2C_SCL: Pin 7 (P0.20) */
+        };
+    };
+
+    testv2_ct_i2c0_sleep: testv2_ct_i2c0_sleep {
+        group1 {
+            psels = <NRF_PSEL(TWIM_SDA, 0, 17)>,
+                    <NRF_PSEL(TWIM_SCL, 0, 20)>;
+            low-power-enable;
+        };
+    };
+};
+
+/* TM040040 (Cirque Pinnacle 1CA027) 匯流排 (I2C_RDY: P0.22 [Pin 8]，不使用 I2C_RST) */
+&i2c0 {
+    compatible = "nordic,nrf-twim";
+    status = "okay";
+    clock-frequency = <I2C_BITRATE_STANDARD>;
+    pinctrl-0 = <&testv2_ct_i2c0_default>;
+    pinctrl-1 = <&testv2_ct_i2c0_sleep>;
+    pinctrl-names = "default", "sleep";
+    #address-cells = <1>;
+    #size-cells = <0>;
+
+    tm04: tm04@2a {
+        compatible = "cirque,pinnacle";
+        reg = <0x2a>;
+        data-ready-gpios = <&gpio0 22 GPIO_ACTIVE_HIGH>; // HIGH 目前能正常運作，LOW 還需要測試
+        status = "okay";
+
+        data-mode = "relative";
+        sensitivity = "1x";   /* 合法值 "1x"~"4x"，預設 "4x"（"1x" 最靈敏） */
+        primary-tap-enable;   /* relative 模式下啟用主鍵輕觸點擊 */
+        sleep-mode-enable;    /* 無觸碰 5 秒後進入低功耗休眠 */
+    };
+};
+
+/* 掛載 TM040040 時僅停用該側旋鈕以釋放 P0.17 / P0.20，保留 &sensors 總開關供對側旋鈕使用 */
+&ec11 {
+    status = "disabled";
+};
+
+&left_encoder {
+    status = "disabled";
+};
+
+&right_encoder {
+    status = "disabled";
+};
+
+/ {
+    tm04_listener: tm04_listener {
+        compatible = "zmk,input-listener";
+        device = <&tm04>;
+    };
+};

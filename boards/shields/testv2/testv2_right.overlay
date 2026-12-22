@@ -1,0 +1,38 @@
+#include "testv2_split.dtsi"
+
+&default_transform {
+    col-offset = <7>;
+};
+
+&right_encoder {
+    status = "okay";
+};
+
+/* 主控端常駐開啟左手觸控板跨邊接收通道（左手未裝對應觸控板時保持靜默閒置） */
+&left_tps43_split {
+    status = "okay";
+};
+
+&left_tps43_listener {
+    status = "okay";
+};
+
+&left_tm04_split {
+    status = "okay";
+};
+
+&left_tm04_listener {
+    status = "okay";
+};
+
+/* nRF52840 (nice_nano//zmk) 專屬：Zephyr 4.1 釋放 P0.09/P0.10 NFC 腳位 */
+&uicr {
+    nfct-pins-as-gpios;
+};
+
+#include "testv2_tp.dtsi"
+
+&tps43 {
+    switch-xy;
+    invert-scroll-y;
+};

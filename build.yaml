@@ -126,3 +126,16 @@ include:
     shield: blankv2_right blankv2_right_ct
     cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2.keymap"
     artifact-name: blankv2_right_ct
+
+  # ==================== Test v2（異質雙觸控板測試版） ====================
+  # 說明：由 blankv2 異質組合（左 TM040040 + 右 TPS43）獨立出的測試韌體，
+  # 專門用來測試 PCB，調校不影響正式版 blankv2。左右必須成對燒錄。
+  - board: nice_nano//zmk
+    shield: testv2_left
+    cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/testv2/testv2.keymap"
+    artifact-name: testv2_left
+
+  - board: nice_nano//zmk
+    shield: testv2_right
+    cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/testv2/testv2.keymap"
+    artifact-name: testv2_right

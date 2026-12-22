@@ -1,0 +1,9 @@
+# No whitespace after the comma or in your keyboard name!
+config SHIELD_TESTV2_LEFT
+    def_bool $(shields_list_contains,testv2_left)
+
+config SHIELD_TESTV2_RIGHT
+    def_bool $(shields_list_contains,testv2_right)
+
+config SHIELD_TESTV2
+    def_bool (SHIELD_TESTV2_LEFT || SHIELD_TESTV2_RIGHT)
