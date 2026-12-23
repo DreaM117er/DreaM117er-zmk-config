@@ -127,6 +127,15 @@ include:
     cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2.keymap"
     artifact-name: blankv2_right_ct
 
+# ==================== 通用系統維護韌體（NVS / 藍牙配對重置） ====================
+  # [維護工具] 左右手（Central / Peripheral）與單手版（Solo）通用重置韌體
+  # - 用途：擦除 nRF52840 內部 Flash (NVS) 殘留的藍牙配對金鑰、主從綁定紀錄與舊裝置名稱。
+  # - 時機：在 Solo（單手）與 Split（分離式）韌體之間切換，或藍牙連線／裝置名稱異常時使用。
+  # - 燒錄方式：分別刷入左手與右手 nice!nano，維持通電至少 3 秒完成擦除後，再重新刷入目標韌體。
+  - board: nice_nano//zmk
+    shield: settings_reset
+    artifact-name: settings_reset
+
   # ==================== Test v2（異質雙觸控板測試版） ====================
   # 說明：由 blankv2 異質組合（左 TM040040 + 右 TPS43）獨立出的測試韌體，
   # 專門用來測試 PCB，調校不影響正式版 blankv2。左右必須成對燒錄。
