@@ -43,46 +43,52 @@ include:
     cmake-args: -DCONFIG_ZMK_STUDIO=y
     artifact-name: outsider_studio
 
-  # ==================== Blank v2 單手獨立運作版（Solo — 6 組） ====================
+# ==================== Blank v2 單手獨立運作版（Solo — 6 組，支援 ZMK Studio） ====================
   # 說明：僅單手獨立連接電腦/手機使用（無藍牙主從配對），各自使用專屬單手鍵位圖。
 
   # [Solo 1/6] 左手單手獨立版 ＋ EC11 實體旋鈕（無觸控板）
   - board: nice_nano//zmk
     shield: blankv2_left_solo
-    cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2_left_solo.keymap"
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2_left_solo.keymap"
     artifact-name: blankv2_left_solo
 
   # [Solo 2/6] 右手單手獨立版 ＋ EC11 實體旋鈕（無觸控板）
   - board: nice_nano//zmk
     shield: blankv2_right_solo
-    cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2_right_solo.keymap"
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2_right_solo.keymap"
     artifact-name: blankv2_right_solo
 
   # [Solo 3/6] 左手單手獨立版 ＋ Azoteq TPS43 方形觸控板（已停用左側旋鈕）
   - board: nice_nano//zmk
     shield: blankv2_left_solo blankv2_left_tp
-    cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2_left_solo.keymap"
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2_left_solo.keymap"
     artifact-name: blankv2_left_tp_solo
 
   # [Solo 4/6] 右手單手獨立版 ＋ Azoteq TPS43 方形觸控板（已停用右側旋鈕）
   - board: nice_nano//zmk
     shield: blankv2_right_solo blankv2_right_tp
-    cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2_right_solo.keymap"
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2_right_solo.keymap"
     artifact-name: blankv2_right_tp_solo
 
   # [Solo 5/6] 左手單手獨立版 ＋ Cirque TM040040 圓形觸控板（已停用左側旋鈕）
   - board: nice_nano//zmk
     shield: blankv2_left_solo blankv2_left_ct
-    cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2_left_solo.keymap"
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2_left_solo.keymap"
     artifact-name: blankv2_left_ct_solo
 
   # [Solo 6/6] 右手單手獨立版 ＋ Cirque TM040040 圓形觸控板（已停用右側旋鈕）
   - board: nice_nano//zmk
     shield: blankv2_right_solo blankv2_right_ct
-    cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2_right_solo.keymap"
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2_right_solo.keymap"
     artifact-name: blankv2_right_ct_solo
 
-  # ==================== Blank v2 雙手分離式組合（Split — 6 組） ====================
+  # ==================== Blank v2 雙手分離式組合（Split — 6 組，右手 Central 支援 ZMK Studio） ====================
   # 說明：左右手成對使用（共用 62 鍵雙手鍵位圖 blankv2.keymap），請依上方速查表交叉搭配。
 
   # [Split 左手 1/3] 左手副控端 (Peripheral) ＋ EC11 實體旋鈕（無觸控板）
@@ -96,7 +102,8 @@ include:
   # -> 可搭配左手：blankv2_left / blankv2_left_tp / blankv2_left_ct
   - board: nice_nano//zmk
     shield: blankv2_right
-    cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2.keymap"
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2.keymap"
     artifact-name: blankv2_right
 
   # [Split 左手 2/3] 左手副控端 (Peripheral) ＋ Azoteq TPS43 方形觸控板（停用左旋鈕，經 BLE 轉發至右手）
@@ -110,7 +117,8 @@ include:
   # -> 可搭配左手：blankv2_left / blankv2_left_tp / blankv2_left_ct（選 blankv2_left_ct 即為異質雙觸控）
   - board: nice_nano//zmk
     shield: blankv2_right blankv2_right_tp
-    cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2.keymap"
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2.keymap"
     artifact-name: blankv2_right_tp
 
   # [Split 左手 3/3] 左手副控端 (Peripheral) ＋ Cirque TM040040 圓形觸控板（停用左旋鈕，經 BLE 轉發至右手）
@@ -124,7 +132,8 @@ include:
   # -> 可搭配左手：blankv2_left / blankv2_left_tp / blankv2_left_ct
   - board: nice_nano//zmk
     shield: blankv2_right blankv2_right_ct
-    cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2.keymap"
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2.keymap"
     artifact-name: blankv2_right_ct
 
 # ==================== 通用系統維護韌體（NVS / 藍牙配對重置） ====================
