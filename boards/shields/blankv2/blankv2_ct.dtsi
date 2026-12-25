@@ -1,3 +1,4 @@
+#ifdef NRF_PSEL
 &pinctrl {
     blankv2_ct_i2c0_default: blankv2_ct_i2c0_default {
         group1 {
@@ -14,22 +15,25 @@
         };
     };
 };
+#endif
 
-/* TM040040 (Cirque Pinnacle 1CA027) 匯流排 (I2C_RDY: P0.22 [Pin 8]，不使用 I2C_RST) */
-&i2c0 {
+/* TM040040 (Cirque Pinnacle 1CA027) 匯流排 (I2C_SDA: Pin 6, I2C_SCL: Pin 7, I2C_RDY: Pin 8，不使用 I2C_RST) */
+&pro_micro_i2c {
+#ifdef NRF_PSEL
     compatible = "nordic,nrf-twim";
-    status = "okay";
-    clock-frequency = <I2C_BITRATE_STANDARD>;
     pinctrl-0 = <&blankv2_ct_i2c0_default>;
     pinctrl-1 = <&blankv2_ct_i2c0_sleep>;
     pinctrl-names = "default", "sleep";
+#endif
+    status = "okay";
+    clock-frequency = <I2C_BITRATE_STANDARD>;
     #address-cells = <1>;
     #size-cells = <0>;
 
     tm04: tm04@2a {
         compatible = "cirque,pinnacle";
         reg = <0x2a>;
-        data-ready-gpios = <&gpio0 22 GPIO_ACTIVE_HIGH>; // HIGH 目前能正常運作，LOW 還需要測試
+        data-ready-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; // HIGH 目前能正常運作，LOW 還需要測試
         status = "okay";
 
         data-mode = "relative";
@@ -39,7 +43,7 @@
     };
 };
 
-/* 掛載 TM040040 時僅停用該側旋鈕以釋放 P0.17 / P0.20，保留 &sensors 總開關供對側旋鈕使用 */
+/* 掛載 TM040040 時僅停用該側旋鈕以釋放 Pin 6 / Pin 7，保留 &sensors 總開關供對側旋鈕使用 */
 &ec11 {
     status = "disabled";
 };

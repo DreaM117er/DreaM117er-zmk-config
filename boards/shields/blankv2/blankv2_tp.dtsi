@@ -1,5 +1,6 @@
 #include <input/processors.dtsi>
 
+#ifdef NRF_PSEL
 &pinctrl {
     blankv2_i2c0_default: blankv2_i2c0_default {
         group1 {
@@ -16,23 +17,26 @@
         };
     };
 };
+#endif
 
-/* TPS43 觸控板匯流排 (I2C_RDY: P0.22 [Pin 8], I2C_RST: P0.31 [Pin 21]) */
-&i2c0 {
+/* TPS43 觸控板匯流排 (I2C_SDA: Pin 6, I2C_SCL: Pin 7, I2C_RDY: Pin 8, I2C_RST: Pin 21) */
+&pro_micro_i2c {
+#ifdef NRF_PSEL
     compatible = "nordic,nrf-twim";
-    status = "okay";
-    clock-frequency = <I2C_BITRATE_FAST>;
     pinctrl-0 = <&blankv2_i2c0_default>;
     pinctrl-1 = <&blankv2_i2c0_sleep>;
     pinctrl-names = "default", "sleep";
+#endif
+    status = "okay";
+    clock-frequency = <I2C_BITRATE_FAST>;
     #address-cells = <1>;
     #size-cells = <0>;
 
     tps43: tps43@74 {
         compatible = "azoteq,tps43";
         reg = <0x74>;
-        rdy-gpios = <&gpio0 22 GPIO_ACTIVE_HIGH>;
-        rst-gpios = <&gpio0 31 GPIO_ACTIVE_HIGH>;
+        rdy-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>;
+        rst-gpios = <&pro_micro 21 GPIO_ACTIVE_HIGH>;
         status = "okay";
 
         enable-power-management;
@@ -53,7 +57,7 @@
     };
 };
 
-/* 掛載 TPS43 時僅停用該側旋鈕以釋放 P0.17 / P0.20，保留 &sensors 總開關供對側旋鈕使用 */
+/* 掛載 TPS43 時僅停用該側旋鈕以釋放 Pin 6 / Pin 7，保留 &sensors 總開關供對側旋鈕使用 */
 &ec11 {
     status = "disabled";
 };
