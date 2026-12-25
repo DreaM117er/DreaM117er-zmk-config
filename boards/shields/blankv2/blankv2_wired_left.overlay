@@ -1,0 +1,40 @@
+#include <dt-bindings/pinctrl/rpi-pico-rp2040-pinctrl.h>
+
+&pinctrl {
+    /* 針對 TX<->TX、RX<->RX 直通走線進行腳位反轉：GP1 = TX, GP0 = RX */
+    pio1_uart0_swapped: pio1_uart0_swapped {
+        tx_pins {
+            pinmux = <PIO1_P1>;
+        };
+        
+        rx_pins {
+            pinmux = <PIO1_P0>;
+            input-enable;
+            bias-pull-up;
+        };
+    };
+};
+
+&pio1 {
+    status = "okay";
+
+    pio1_uart0: uart0 {
+        compatible = "raspberrypi,pico-uart-pio";
+        pinctrl-0 = <&pio1_uart0_swapped>;
+        pinctrl-names = "default";
+        current-speed = <115200>;
+        status = "okay";
+    };
+};
+
+/ {
+    wired_split {
+        compatible = "zmk,wired-split";
+        device = <&pio1_uart0>;
+    };
+};
+
+/* 純 EC11 旋鈕配置：停用 RP2040 預設開啟的 I2C1，釋放 GP2 / GP3 給旋鈕 GPIO 中斷 */
+&i2c1 {
+    status = "disabled";
+};

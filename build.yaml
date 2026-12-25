@@ -136,6 +136,22 @@ include:
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2.keymap"
     artifact-name: blankv2_right_ct
 
+# ==================== Blank v2 有線分離式組合（Wired RP2040 — 2 組） ====================
+  # 說明：針對 TX<->TX、RX<->RX 直通走線設計；右手使用硬體 uart0，左手使用 PIO1 UART 腳位對調。
+
+  # [Wired 左手] 左手副控端 (Peripheral) — ProMicro RP2040（PIO1 UART 腳位 Swap + EC11 旋鈕）
+  - board: sparkfun_pro_micro_rp2040//zmk
+    shield: blankv2_left blankv2_wired_left
+    cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2.keymap"
+    artifact-name: blankv2_wired_left
+
+  # [Wired 右手] 右手主控端 (Central) — ProMicro RP2040（硬體 UART0 + EC11 旋鈕 + ZMK Studio）
+  - board: sparkfun_pro_micro_rp2040//zmk
+    shield: blankv2_right blankv2_wired_right
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2.keymap"
+    artifact-name: blankv2_wired_right
+
 # ==================== 通用系統維護韌體（NVS / 藍牙配對重置） ====================
   # [維護工具] 左右手（Central / Peripheral）與單手版（Solo）通用重置韌體
   # - 用途：擦除 nRF52840 內部 Flash (NVS) 殘留的藍牙配對金鑰、主從綁定紀錄與舊裝置名稱。

@@ -25,3 +25,9 @@ config SHIELD_BLANKV2_LEFT_CT
 
 config SHIELD_BLANKV2_RIGHT_CT
     def_bool $(shields_list_contains,blankv2_right_ct)
+
+config SHIELD_BLANKV2_WIRED_LEFT
+    def_bool $(shields_list_contains,blankv2_wired_left)
+
+config SHIELD_BLANKV2_WIRED_RIGHT
+    def_bool $(shields_list_contains,blankv2_wired_right)
