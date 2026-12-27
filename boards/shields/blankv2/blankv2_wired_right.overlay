@@ -19,3 +19,10 @@
 &i2c1 {
     status = "disabled";
 };
+
+/* 啟用 GP1 (RX) 內部上拉，防止線材微彈跳時浮空誤觸發起始位元 */
+&uart0_default {
+    group2 {
+        bias-pull-up;
+    };
+};
