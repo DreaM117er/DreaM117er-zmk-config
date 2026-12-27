@@ -24,8 +24,8 @@
             = <&pro_micro 9 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* row0: Pin 13 (9/PB5, P1.06) */
             , <&pro_micro 8 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* row1: Pin 12 (8/PB4, P1.04) */
             , <&pro_micro 7 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* row2: Pin 11 (7/PE6, P0.11) */
-            , <&pro_micro 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* row3: Pin 10 (6/PD7, P1.00) */
-            , <&pro_micro 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* row4: Pin 9  (5/PC6, P0.24) */
+            , <&pro_micro 5 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* row3: Pin 9  (5/PC6, P0.24) */
+            , <&pro_micro 6 (GPIO_ACTIVE_HIGH | GPIO_PULL_DOWN)>  /* row4: Pin 10 (6/PD7, P1.00) */
             ;
     };
 
