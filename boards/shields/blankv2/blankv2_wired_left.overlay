@@ -22,7 +22,7 @@
         compatible = "raspberrypi,pico-uart-pio";
         pinctrl-0 = <&pio1_uart0_swapped>;
         pinctrl-names = "default";
-        current-speed = <115200>;
+        current-speed = <115200>; /* 不要試圖去改頻寬，會無法運作 */
         status = "okay";
     };
 };

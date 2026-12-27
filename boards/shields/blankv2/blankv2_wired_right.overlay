@@ -12,7 +12,7 @@
 /* 啟用 RP2040 硬體 UART0（GP0 = TX, GP1 = RX） */
 &uart0 {
     status = "okay";
-    current-speed = <115200>;
+    current-speed = <115200>; /* 不要試圖去改頻寬，會無法運作 */
 };
 
 /* 純 EC11 旋鈕配置：停用 RP2040 預設開啟的 I2C1，釋放 GP2 / GP3 給旋鈕 GPIO 中斷 */

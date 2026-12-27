@@ -1,3 +1,5 @@
+#include <input/processors.dtsi>
+
 #ifdef NRF_PSEL
 &pinctrl {
     blankv2_ct_i2c0_default: blankv2_ct_i2c0_default {
@@ -26,7 +28,7 @@
     pinctrl-names = "default", "sleep";
 #endif
     status = "okay";
-    clock-frequency = <I2C_BITRATE_STANDARD>;
+    clock-frequency = <I2C_BITRATE_FAST>;
     #address-cells = <1>;
     #size-cells = <0>;
 
@@ -37,8 +39,7 @@
         status = "okay";
 
         data-mode = "relative";
-        sensitivity = "1x";   /* 合法值 "1x"~"4x"，預設 "4x"（"1x" 最靈敏） */
-        primary-tap-enable;   /* relative 模式下啟用主鍵輕觸點擊 */
+        sensitivity = "2x";   /* 合法值 "1x"~"4x"，預設 "4x"（"1x" 最靈敏） */
         sleep-mode-enable;    /* 無觸碰 5 秒後進入低功耗休眠 */
     };
 };
@@ -60,5 +61,6 @@
     tm04_listener: tm04_listener {
         compatible = "zmk,input-listener";
         device = <&tm04>;
+        input-processors = <&zip_xy_scaler 3 4>;
     };
 };
