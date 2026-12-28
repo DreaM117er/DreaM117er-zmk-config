@@ -40,7 +40,8 @@
 
         data-mode = "relative";
         sensitivity = "2x";   /* 合法值 "1x"~"4x"，預設 "4x"（"1x" 最靈敏） */
-        sleep-mode-enable;    /* 無觸碰 5 秒後進入低功耗休眠 */
+        primary-tap-enable;   /* relative 模式下啟用主鍵輕觸點擊 */
+        sleep-mode-enable;
     };
 };
 
