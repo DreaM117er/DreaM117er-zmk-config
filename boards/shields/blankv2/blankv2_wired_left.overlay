@@ -1,7 +1,7 @@
 #include <dt-bindings/pinctrl/rpi-pico-rp2040-pinctrl.h>
 
 &pinctrl {
-    /* 針對 TX<->TX、RX<->RX 直通走線進行腳位反轉：GP1 = TX, GP0 = RX */
+    /* TX/RX 反轉設定：GP1 = TX, GP0 = RX */
     pio1_uart0_swapped: pio1_uart0_swapped {
         tx_pins {
             pinmux = <PIO1_P1>;

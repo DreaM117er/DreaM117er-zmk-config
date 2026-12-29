@@ -6,7 +6,7 @@
 };
 
 #ifdef BLANKV2_IS_SPLIT
-/* 分離式左手（Peripheral）：關閉本地 listener，改由 input-split 跨藍牙轉發至右手 Central */
+/* 分離式左手（Peripheral）發送訊號至 Central，統一由 Central 處理 */
 &tm04_listener {
     status = "disabled";
 };

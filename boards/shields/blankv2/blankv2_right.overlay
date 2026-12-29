@@ -8,7 +8,7 @@
     status = "okay";
 };
 
-/* 主控端常駐開啟左手觸控板跨邊接收通道（左手未裝對應觸控板時保持靜默閒置） */
+/* 隨時接收左手（Peripheral）的訊號 */
 &left_tps43_split {
     status = "okay";
 };

@@ -9,18 +9,17 @@
     };
 };
 
-/* 啟用 RP2040 硬體 UART0（GP0 = TX, GP1 = RX） */
+/* 啟用 RP2040 UART0（GP0 = TX, GP1 = RX） */
 &uart0 {
     status = "okay";
     current-speed = <115200>; /* 不要試圖去改頻寬，會無法運作 */
 };
 
-/* 純 EC11 旋鈕配置：停用 RP2040 預設開啟的 I2C1，釋放 GP2 / GP3 給旋鈕 GPIO 中斷 */
+/* 純 EC11 旋鈕配置：停用 RP2040 I2C1 頻道 */
 &i2c1 {
     status = "disabled";
 };
 
-/* 啟用 GP1 (RX) 內部上拉，防止線材微彈跳時浮空誤觸發起始位元 */
 &uart0_default {
     group2 {
         bias-pull-up;

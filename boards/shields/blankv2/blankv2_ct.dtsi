@@ -19,7 +19,7 @@
 };
 #endif
 
-/* TM040040 (Cirque Pinnacle 1CA027) 匯流排 (I2C_SDA: Pin 6, I2C_SCL: Pin 7, I2C_RDY: Pin 8，不使用 I2C_RST) */
+/* Cirque TM040040 匯流排 (I2C_SDA: Pin 6, I2C_SCL: Pin 7, I2C_RDY: Pin 8，不使用 I2C_RST) */
 &pro_micro_i2c {
 #ifdef NRF_PSEL
     compatible = "nordic,nrf-twim";
