@@ -39,7 +39,11 @@
         rst-gpios = <&pro_micro 21 GPIO_ACTIVE_HIGH>;
         status = "okay";
 
+#ifdef NRF_PSEL
         enable-power-management;
+#else
+        /* 停用有線版的電源管理 */
+#endif
         sensitivity = <100>;
         scroll-sensitivity = <100>;
         zoom-sensitivity = <50>;
