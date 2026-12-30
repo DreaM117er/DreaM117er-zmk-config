@@ -12,21 +12,21 @@
 # 3. 支援的擴充模組：
 #    - 無後綴（預設）：安裝 EC11 實體旋轉編碼器（音量增減）。
 #    - *_tp：安裝 Azoteq TPS43 方形 I2C 觸控板（位址 0x74，支援游標、雙指捲動、輕點）。
-#    - *_ct：安裝 Cirque TM040040 圓形 I2C 觸控板（位址 0x2a，支援游標、單指輕點）。
+#    - *_ct：安裝 Cirque TM040040 圓形 I2C 觸控板（位址 0x2a；單手／分離式右手為相對模式，支援精準游標與單指輕點；分離式左手預設為絕對模式，支援慣性滑行、外環圓周捲動與左／右鍵輕點）。
 #
 # 【Blank v2 分離式（Split）主從拓撲與雙邊配對速查表】
 # - 角色定義：右手固定為 Central（主控端，唯一連接電腦/手機輸出 USB/BLE HID）；
 #             左手固定為 Peripheral（副控端，透過 BLE 或有線 UART 將訊號轉發給右手）。
 # - 刷機時請依硬體配置挑選對應的「左手 .uf2 ＋ 右手 .uf2」成對燒錄（有線 RP2040 版請改選 blankv2_wired_*）：
-#   (1) 雙手雙旋鈕 （雙旋鈕）                ：blankv2_left.uf2    + blankv2_right.uf2
-#   (2) 右方形觸控 （TPS43 ＋ 左旋鈕）        ：blankv2_left.uf2    + blankv2_right_tp.uf2
-#   (3) 左方形觸控 （TPS43 ＋ 右旋鈕）        ：blankv2_left_tp.uf2 + blankv2_right.uf2
-#   (4) 右圓形觸控 （TM040040 ＋ 左旋鈕）     ：blankv2_left.uf2    + blankv2_right_ct.uf2
-#   (5) 左圓形觸控 （TM040040 ＋ 右旋鈕）     ：blankv2_left_ct.uf2 + blankv2_right.uf2
-#   (6) 雙手方形觸控 （雙 TPS43）            ：blankv2_left_tp.uf2 + blankv2_right_tp.uf2
-#   (7) 雙手圓形觸控 （雙 TM040040）         ：blankv2_left_ct.uf2 + blankv2_right_ct.uf2
-#   (8) 異質雙觸控 （左圓 TM04 ＋ 右方 TPS）  ：blankv2_left_ct.uf2 + blankv2_right_tp.uf2
-#   (9) 異質雙觸控 （左方 TPS ＋ 右圓 TM04）  ：blankv2_left_tp.uf2 + blankv2_right_ct.uf2
+#   (1) 雙手雙旋鈕 （雙旋鈕）                     ：blankv2_left.uf2    + blankv2_right.uf2
+#   (2) 右方形觸控 （TPS43 ＋ 左旋鈕）             ：blankv2_left.uf2    + blankv2_right_tp.uf2
+#   (3) 左方形觸控 （TPS43 ＋ 右旋鈕）             ：blankv2_left_tp.uf2 + blankv2_right.uf2
+#   (4) 右圓形觸控 （TM04 相對 ＋ 左旋鈕）         ：blankv2_left.uf2    + blankv2_right_ct.uf2
+#   (5) 左圓形觸控 （TM04 絕對 ＋ 右旋鈕）         ：blankv2_left_ct.uf2 + blankv2_right.uf2
+#   (6) 雙手方形觸控 （雙 TPS43）                  ：blankv2_left_tp.uf2 + blankv2_right_tp.uf2
+#   (7) 雙手圓形觸控 （左 TM04 絕對 ＋ 右 TM04 相對）：blankv2_left_ct.uf2 + blankv2_right_ct.uf2
+#   (8) 異質雙觸控 （左圓 TM04 絕對 ＋ 右方 TPS）   ：blankv2_left_ct.uf2 + blankv2_right_tp.uf2
+#   (9) 異質雙觸控 （左方 TPS ＋ 右圓 TM04 相對）   ：blankv2_left_tp.uf2 + blankv2_right_ct.uf2
 # ==============================================================================
 ---
 include:
@@ -76,14 +76,14 @@ include:
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2_right_solo.keymap"
     artifact-name: blankv2_right_tp_solo
 
-  # [Solo 5/6] 左手單手無線版 ＋ Cirque TM040040 圓形觸控板（停用左側旋鈕）
+  # [Solo 5/6] 左手單手無線版 ＋ Cirque TM040040 圓形觸控板（相對模式，停用左側旋鈕）
   - board: nice_nano//zmk
     shield: blankv2_left_solo blankv2_left_ct
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2_left_solo.keymap"
     artifact-name: blankv2_left_ct_solo
 
-  # [Solo 6/6] 右手單手無線版 ＋ Cirque TM040040 圓形觸控板（停用右側旋鈕）
+  # [Solo 6/6] 右手單手無線版 ＋ Cirque TM040040 圓形觸控板（相對模式，停用右側旋鈕）
   - board: nice_nano//zmk
     shield: blankv2_right_solo blankv2_right_ct
     snippet: studio-rpc-usb-uart
@@ -119,13 +119,13 @@ include:
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2.keymap"
     artifact-name: blankv2_right_tp
 
-  # [Split 左手 3/3] 左手副控端 (Peripheral) ＋ Cirque TM040040 圓形觸控板（停用左旋鈕，經 BLE 轉發至右手）
+  # [Split 左手 3/3] 左手副控端 (Peripheral) ＋ Cirque TM040040 圓形觸控板（絕對模式，停用左旋鈕，經 BLE 轉發至右手）
   - board: nice_nano//zmk
     shield: blankv2_left blankv2_left_ct
     cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2.keymap"
     artifact-name: blankv2_left_ct
 
-  # [Split 右手 3/3] 右手主控端 (Central) ＋ Cirque TM040040 圓形觸控板（停用右旋鈕，本地直接輸出 HID）
+  # [Split 右手 3/3] 右手主控端 (Central) ＋ Cirque TM040040 圓形觸控板（相對模式，停用右旋鈕，本地直接輸出 HID）
   - board: nice_nano//zmk
     shield: blankv2_right blankv2_right_ct
     snippet: studio-rpc-usb-uart
@@ -163,14 +163,14 @@ include:
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2_right_solo.keymap"
     artifact-name: blankv2_wired_right_tp_solo
 
-  # [Wired Solo 5/6] 左手單手有線版 ＋ Cirque TM040040 圓形觸控板（停用左側旋鈕）
+  # [Wired Solo 5/6] 左手單手有線版 ＋ Cirque TM040040 圓形觸控板（相對模式，停用左側旋鈕）
   - board: sparkfun_pro_micro_rp2040//zmk
     shield: blankv2_left_solo blankv2_left_ct
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2_left_solo.keymap"
     artifact-name: blankv2_wired_left_ct_solo
 
-  # [Wired Solo 6/6] 右手單手有線版 ＋ Cirque TM040040 圓形觸控板（停用右側旋鈕）
+  # [Wired Solo 6/6] 右手單手有線版 ＋ Cirque TM040040 圓形觸控板（相對模式，停用右側旋鈕）
   - board: sparkfun_pro_micro_rp2040//zmk
     shield: blankv2_right_solo blankv2_right_ct
     snippet: studio-rpc-usb-uart
@@ -206,13 +206,13 @@ include:
     cmake-args: -DCONFIG_ZMK_STUDIO=y -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2.keymap"
     artifact-name: blankv2_wired_right_tp
 
-  # [Wired Split 左手 3/3] 左手副控端 (Peripheral) — ProMicro RP2040（PIO1 UART + 圓形觸控板）
+  # [Wired Split 左手 3/3] 左手副控端 (Peripheral) — ProMicro RP2040（PIO1 UART + 圓形觸控板絕對模式）
   - board: sparkfun_pro_micro_rp2040//zmk
     shield: blankv2_left blankv2_wired_left blankv2_left_ct
     cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/blankv2/blankv2.keymap"
     artifact-name: blankv2_wired_left_ct
 
-  # [Wired Split 右手 3/3] 右手主控端 (Central) — ProMicro RP2040（硬體 UART0 + 圓形觸控板 + ZMK Studio）
+  # [Wired Split 右手 3/3] 右手主控端 (Central) — ProMicro RP2040（硬體 UART0 + 圓形觸控板相對模式 + ZMK Studio）
   - board: sparkfun_pro_micro_rp2040//zmk
     shield: blankv2_right blankv2_wired_right blankv2_right_ct
     snippet: studio-rpc-usb-uart

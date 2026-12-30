@@ -1,3 +1,8 @@
+#ifdef BLANKV2_IS_SPLIT
+/* 分離式左側預設啟用絕對模式；單手（Solo）未定義 BLANKV2_IS_SPLIT，維持相對模式 */
+#define BLANKV2_TM04_ABSOLUTE 1
+#endif
+
 #include "blankv2_ct.dtsi"
 
 &tm04 {

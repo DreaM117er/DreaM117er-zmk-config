@@ -13,6 +13,8 @@ manifest:
       url-base: https://github.com/M165437
     - name: geeksville                          #atoteq-trackpad
       url-base: https://github.com/geeksville
+    - name: badjeff
+      url-base: https://github.com/badjeff
   projects:
     - name: zmk
       remote: zmkfirmware
@@ -29,5 +31,8 @@ manifest:
     - name: zmk_driver_azoteq                   #atoteq-trackpad
       remote: geeksville
       revision: toucan2
+    - name: zmk-input-processor-cirque
+      remote: badjeff
+      revision: main
   self:
     path: config

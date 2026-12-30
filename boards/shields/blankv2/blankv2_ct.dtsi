@@ -38,9 +38,13 @@
         data-ready-gpios = <&pro_micro 4 GPIO_ACTIVE_HIGH>; // HIGH 目前能正常運作，LOW 還需要測試
         status = "okay";
 
+#ifdef BLANKV2_TM04_ABSOLUTE
+        data-mode = "absolute";
+#else
         data-mode = "relative";
-        sensitivity = "2x";   /* 合法值 "1x"~"4x"，預設 "4x"（"1x" 最靈敏） */
         primary-tap-enable;   /* relative 模式下啟用主鍵輕觸點擊 */
+#endif
+        sensitivity = "2x";   /* 合法值 "1x"~"4x"，預設 "4x"（"1x" 最靈敏） */
         sleep-mode-enable;
     };
 };
@@ -62,6 +66,8 @@
     tm04_listener: tm04_listener {
         compatible = "zmk,input-listener";
         device = <&tm04>;
+#ifndef BLANKV2_TM04_ABSOLUTE
         input-processors = <&zip_xy_scaler 3 4>;
+#endif
     };
 };

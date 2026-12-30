@@ -17,10 +17,19 @@
     status = "okay";
 };
 
+&zip_cirque {
+    status = "okay";
+};
+
 &left_tm04_split {
     status = "okay";
 };
 
 &left_tm04_listener {
+    status = "okay";
+    input-processors = <&zip_cirque>;
+};
+
+&left_tm04_rel_listener {
     status = "okay";
 };
