@@ -10,6 +10,7 @@
 /optional/
 /zmk-input-gestures/
 /zmk-input-processors/
+/zmk-input-processor-cirque/
 /cirque-input-module/
 /zmk_driver_azoteq/
 /nice-view-gem/
