@@ -7,3 +7,9 @@ config SHIELD_TESTV2_RIGHT
 
 config SHIELD_TESTV2
     def_bool (SHIELD_TESTV2_LEFT || SHIELD_TESTV2_RIGHT)
+
+config SHIELD_TESTV2_WIRED_LEFT
+    def_bool $(shields_list_contains,testv2_wired_left)
+
+config SHIELD_TESTV2_WIRED_RIGHT
+    def_bool $(shields_list_contains,testv2_wired_right)

@@ -1,0 +1,22 @@
+/ {
+    chosen {
+        /delete-property/ zephyr,console;
+    };
+
+    wired_split {
+        compatible = "zmk,wired-split";
+        device = <&uart0>;
+    };
+};
+
+/* 啟用 RP2040 UART0（GP0 = TX, GP1 = RX） */
+&uart0 {
+    status = "okay";
+    current-speed = <115200>;
+};
+
+&uart0_default {
+    group2 {
+        bias-pull-up;
+    };
+};

@@ -1,0 +1,5 @@
+if(CONFIG_SHIELD_TESTV2_WIRED_LEFT OR CONFIG_SHIELD_TESTV2_WIRED_RIGHT)
+  zephyr_library()
+  zephyr_library_sources(testv2_wired_heal.c)
+  zephyr_ld_options(-Wl,--wrap=zmk_split_wired_get_item)
+endif()

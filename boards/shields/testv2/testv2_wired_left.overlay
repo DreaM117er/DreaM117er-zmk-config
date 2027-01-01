@@ -1,0 +1,35 @@
+#include <dt-bindings/pinctrl/rpi-pico-rp2040-pinctrl.h>
+
+&pinctrl {
+    /* TX/RX 反轉設定：GP1 = TX, GP0 = RX */
+    pio1_uart0_swapped: pio1_uart0_swapped {
+        tx_pins {
+            pinmux = <PIO1_P1>;
+        };
+
+        rx_pins {
+            pinmux = <PIO1_P0>;
+            input-enable;
+            bias-pull-up;
+        };
+    };
+};
+
+&pio1 {
+    status = "okay";
+
+    pio1_uart0: uart0 {
+        compatible = "raspberrypi,pico-uart-pio";
+        pinctrl-0 = <&pio1_uart0_swapped>;
+        pinctrl-names = "default";
+        current-speed = <115200>;
+        status = "okay";
+    };
+};
+
+/ {
+    wired_split {
+        compatible = "zmk,wired-split";
+        device = <&pio1_uart0>;
+    };
+};

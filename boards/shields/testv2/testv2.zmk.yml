@@ -9,3 +9,5 @@ features:
 siblings:
   - testv2_left
   - testv2_right
+  - testv2_wired_left
+  - testv2_wired_right

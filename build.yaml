@@ -230,15 +230,35 @@ include:
     shield: settings_reset
     artifact-name: settings_reset_rp2040
 
-  # ==================== Test v2（異質雙觸控板測試版） ====================
-  # 說明：由 blankv2 異質組合（左 TM040040 + 右 TPS43）獨立出的測試韌體，
-  # 專門用來測試 PCB，調校不影響正式版 blankv2。左右必須成對燒錄。
+ # ==================== Test v2（異質雙觸控板測試版 — 無線／有線各一組） ====================
+ # 說明：由 blankv2 現行設定抽取覆蓋（左 TM040040 絕對模式 + 右 TPS43），
+ # 保留 Test-v2 名稱供工程樣機燒錄測試。左右必須成對燒錄，勿跨有線／無線混燒。
+
+ # ---------- Test v2 無線分離式（Wireless Split — nRF52840 nice_nano — 2 組） ----------
+ # [Test v2 無線左手] 左手副控端 (Peripheral) — TM040040 絕對模式，經 BLE 轉發至右手
   - board: nice_nano//zmk
     shield: testv2_left
     cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/testv2/testv2.keymap"
     artifact-name: testv2_left
-
+ 
+ # [Test v2 無線右手] 右手主控端 (Central) — TPS43 + ZMK Studio，唯一連接電腦/手機
   - board: nice_nano//zmk
     shield: testv2_right
+    snippet: studio-rpc-usb-uart
     cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/testv2/testv2.keymap"
     artifact-name: testv2_right
+
+ # ---------- Test v2 有線分離式（Wired Split — RP2040 — 2 組） ----------
+ # 說明：GP0<->GP0、GP1<->GP1 直通走線；右手硬體 uart0，左手 PIO1 UART 腳位對調。
+ # [Test v2 有線左手] 左手副控端 (Peripheral) — PIO1 UART 腳位對調 + TM040040 絕對模式
+  - board: sparkfun_pro_micro_rp2040//zmk
+    shield: testv2_left testv2_wired_left
+    cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/testv2/testv2.keymap"
+    artifact-name: testv2_wired_left
+
+ # [Test v2 有線右手] 右手主控端 (Central) — 硬體 UART0 + TPS43 + ZMK Studio
+  - board: sparkfun_pro_micro_rp2040//zmk
+    shield: testv2_right testv2_wired_right
+    snippet: studio-rpc-usb-uart
+    cmake-args: -DKEYMAP_FILE="${GITHUB_WORKSPACE}/boards/shields/testv2/testv2.keymap"
+    artifact-name: testv2_wired_right
