@@ -33,10 +33,10 @@ include:
   # ==================== 其他鍵盤專案（保留既有設定） ====================
   # Light03 單體無線鍵盤（含 nice!view 螢幕與 ZMK Studio 支援）
   - board: nice_nano//zmk
-    shield: light03 nice_view_gem
+    shield: light03 nice_view_light03
     snippet: studio-rpc-usb-uart
     cmake-args: -DCONFIG_ZMK_STUDIO=y
-    artifact-name: light03_unfinished
+    artifact-name: light03
 
   # Outsider 鍵盤（含 ZMK Studio 支援）
   - board: nice_nano//zmk
